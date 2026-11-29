@@ -1,8 +1,8 @@
 # Taking money
 
-Two stages. The first is live: a guest can pay the minute they book, by sending
-money to your accounts. The second is built and switches on when you add your
-Lenco keys in AI-BOS: the guest pays online and the booking confirms itself.
+Two stages, both live. In the first, a guest pays the minute they book by
+sending money to your accounts. In the second, live since 29 Nov 2026 with your
+Lenco keys in AI-BOS, the guest pays online and the booking confirms itself.
 
 ## Stage one: a guest can pay the moment they book (LIVE since 12 Sept 2026)
 
@@ -24,9 +24,10 @@ sends you proof with the reference already written in it. The same panel is at
 | Terms | Full amount up front |
 
 Cards came out of the booking form and out of the FAQ at the same time, because
-nothing could take one then. Stage two brings them back through Lenco once your
-keys are in. Pay on arrival came out too, because it contradicted "full amount
-up front" on the same screen. Say the word and it goes back.
+nothing could take one then. Stage two brought them back through Lenco on
+29 Nov 2026, in the booking form, the FAQ and the search listing. Pay on arrival
+came out too, because it contradicted "full amount up front" on the same
+screen. Say the word and it goes back.
 
 ### Four things still to confirm
 
@@ -69,7 +70,7 @@ export const payments = {
 Add `accountName: "..."` to a mobile money entry and the panel starts naming
 it. Commit, push, and it is live on the next deploy.
 
-## Stage two: pay online and the booking confirms itself (built 24 Nov 2026, waiting on your Lenco keys)
+## Stage two: pay online and the booking confirms itself (LIVE since 29 Nov 2026)
 
 The guest sends the booking form and pays on the very next screen, into
 Dunslim's own Lenco account. Paying the full price confirms the booking in
@@ -87,13 +88,17 @@ as a card payment, so any bank's Visa or Mastercard works. A plain bank
 transfer cannot be matched to a booking automatically, so it stays the manual
 fallback it is today.
 
-### Until you add the keys, nothing changes
+### If the Lenco account is ever disconnected
 
 The booking form asks AI-BOS which ways to pay are live before it offers them.
-Until your Lenco account is connected it offers exactly what it does today and
-the confirmation screen shows the Stage one panel. A guest is never shown a way
-to pay that cannot happen, and AI-BOS never pretends a payment into your own
+Disconnect Lenco in AI-BOS, or switch cards off, and the form stops offering
+them by itself, falling back to the Stage one panel. A guest is never shown a
+way to pay that cannot happen, and AI-BOS never pretends a payment into your own
 Lenco account went through: there is no simulated "Paid".
+
+The FAQ ("How do I pay?") and the search listing (`paymentAccepted` in
+`src/components/seo/StructuredData.tsx`) are written into the site, so they do
+not change by themselves. Take cards out of both if cards are ever switched off.
 
 ### What you do, in this order
 
@@ -124,9 +129,8 @@ Lenco account went through: there is no simulated "Paid".
 6. **Swap in the live keys** the same way (Business profile, "Use a different
    key"; then the new public key under Bank cards). The "Test mode" line
    disappears from the pay panel, and from then on the money is real.
-7. **Then tell Claude to put cards back in the FAQ** ("How do I pay?") and in
-   the search listing (`paymentAccepted` in `src/components/seo/StructuredData.tsx`).
-   Both still say "no cards" on purpose, because until step 6 that is true.
+7. **Cards back in the FAQ and the search listing.** Done 29 Nov 2026, once
+   AI-BOS reported the live keys with Airtel, MTN, Zamtel and cards all on.
 
 No new settings on Vercel: the site uses the two it already has,
 `NEXT_PUBLIC_AIBOS_API_URL` and `NEXT_PUBLIC_AIBOS_SITE_TOKEN`.

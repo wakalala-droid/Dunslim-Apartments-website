@@ -876,13 +876,15 @@ export const faqs = [
   {
     q: "How do I pay?",
     /*
-      THE CARDS CAME OUT, 12 September 2026. This said "Visa, Mastercard" while
-      nothing on the site or behind it can take a card: there is no processor,
-      no terminal named anywhere, and the owner asks for the full amount before
-      arrival, which rules out a machine at the desk. It is now the two things
-      that genuinely work, and it points at the page that shows the accounts.
+      THE CARDS CAME OUT, 12 September 2026, when nothing on the site or behind
+      it could take one. THEY CAME BACK, 29 November 2026: Dunslim's Lenco
+      account went live in AI-BOS, and the screen after the booking form now
+      takes an Airtel, MTN or Zamtel prompt and any bank's Visa or Mastercard
+      (PAYMENTS.md, stage two). If the Lenco account is ever disconnected, the
+      booking form stops offering them by itself but this answer does not, so
+      change it back too. Same for `paymentAccepted` in StructuredData.tsx.
     */
-    a: "MTN Mobile Money, Airtel Money or a bank transfer, to the accounts shown the moment you book and again on our payment page. The full amount is due up front and you see the whole total before you pay anything. If you can only pay by card, ask us and we will work something out.",
+    a: "Online, the moment you book: Airtel, MTN or Zamtel mobile money with a prompt on your phone, or a Visa or Mastercard from any bank. Your booking is confirmed as soon as the payment arrives. You can also pay by bank transfer, to the accounts on our payment page. The full amount is due up front and you see the whole total before you pay anything.",
   },
   /*
     Yes again, as of 24 September 2026. It was withdrawn on 8 September and the

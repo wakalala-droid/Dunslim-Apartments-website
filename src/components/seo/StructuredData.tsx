@@ -124,9 +124,10 @@ export function LodgingSchema() {
     ],
     // Kwacha only. This said "ZMW, USD" long after the dollar switch was removed.
     currenciesAccepted: "ZMW",
-    // No cards: there is no card processor and the checkout stopped offering
-    // them on 12 September 2026. This line kept telling search engines otherwise.
-    paymentAccepted: "MTN Mobile Money, Airtel Money, Bank transfer",
+    // Cards came out on 12 September 2026, when nothing could take one, and came
+    // back on 29 November 2026 through Lenco (PAYMENTS.md, stage two). If the
+    // Lenco account is ever disconnected, take them out again, with the FAQ.
+    paymentAccepted: "Airtel Money, MTN Mobile Money, Zamtel Kwacha, Visa, Mastercard, Bank transfer",
     checkinTime: arrival.checkIn,
     checkoutTime: arrival.lateCheckOut,
     numberOfRooms: residences.length,
