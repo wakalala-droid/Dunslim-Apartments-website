@@ -127,6 +127,9 @@ export default function PayOnline({
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
+  /* One request per tap, however fast the taps come: a second request for
+     mobile money is a second prompt on the guest's phone. */
+  const sending = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -220,6 +223,8 @@ export default function PayOnline({
   );
 
   const payByPhone = async () => {
+    if (sending.current) return;
+    sending.current = true;
     setError(null);
     setNotice(null);
     setPhase("waiting");
@@ -228,12 +233,23 @@ export default function PayOnline({
       if (started.amount) setAmount(started.amount);
       poll(started.reference, "mobile-money", 0);
     } catch (e) {
+      if (e instanceof PayError && e.status === 409 && e.reference) {
+        /* A prompt is already on that phone. Wait for that one, so a guest
+           who approves it sees it go through instead of an error. */
+        setNotice(e.message);
+        poll(e.reference, "mobile-money", 0);
+        return;
+      }
       setPhase("failed");
       setError((e as Error).message);
+    } finally {
+      sending.current = false;
     }
   };
 
   const payByCard = async () => {
+    if (sending.current) return;
+    sending.current = true;
     setError(null);
     setNotice(null);
     setCardStep("window");
@@ -264,6 +280,8 @@ export default function PayOnline({
     } catch (e) {
       setPhase("failed");
       setError((e as Error).message);
+    } finally {
+      sending.current = false;
     }
   };
 

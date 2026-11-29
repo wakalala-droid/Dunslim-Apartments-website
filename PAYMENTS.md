@@ -153,6 +153,21 @@ No new settings on Vercel: the site uses the two it already has,
   guest. The guest is told someone will be in touch.
 - A card window someone opened and walked away from is closed off after two
   hours.
+- One prompt per payment (fixed 29 Nov 2026, when the prompt came twice). The
+  payment is written down before Lenco is asked, so tapping Pay again while a
+  prompt can still be approved sends nothing new: the page waits for that
+  prompt instead. If Lenco answers slowly the page waits too, instead of
+  asking the guest to try again. A request Lenco never received is let go
+  after a minute and a half, and then the guest can try again.
+
+### If a card payment ends on a cybersource.com page
+
+"You are not authorized to view this page. The transaction has not been
+processed." That is Lenco's card processor turning down Lenco's own request at
+the bank step, and nothing is taken. The site plays no part in that step:
+Lenco's window sends it, in a new tab, with fields Lenco signed itself. Send
+the Error Reference Number on that page to Lenco (support@lenco.co) and ask
+them to check card payments on the account.
 
 ### Where the code lives
 

@@ -44,9 +44,13 @@ export const takesOnline = (o: OnlineOptions) => takesMobileMoney(o) || o.card;
 /** A refusal with the server's own words, when it gave some a guest can read. */
 export class PayError extends Error {
   status: number;
-  constructor(message: string, status: number) {
+  /** Set when the refusal is "a prompt is already on that phone": that
+   *  prompt's payment, so the page can wait for it instead. */
+  reference: string | null;
+  constructor(message: string, status: number, reference: string | null = null) {
     super(message);
     this.status = status;
+    this.reference = reference;
   }
 }
 
@@ -68,7 +72,9 @@ async function call(path: string, init?: RequestInit): Promise<Record<string, un
       typeof data.detail === "string" && data.detail.trim()
         ? data.detail.trim().slice(0, 200)
         : "The payment could not be started. Please try again.";
-    throw new PayError(detail, res.status);
+    const reference =
+      typeof data.reference === "string" && data.reference.trim() ? data.reference.trim() : null;
+    throw new PayError(detail, res.status, reference);
   }
   return data;
 }
